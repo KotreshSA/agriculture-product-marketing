@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Entry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-block">
+      <span class="brand-mark" aria-hidden="true">AM</span>
+      <div>
+        <h1>Agri Marketing CRM</h1>
+        <p>Customer orders, payments, and follow-ups in one place</p>
+      </div>
+    </div>
+    <button class="icon-button" id="adminLoginBtn" type="button" aria-label="Open customer data page" title="Customer data">
+      <span aria-hidden="true">DB</span>
+    </button>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero-strip" aria-label="Agriculture customer management">
+      <div>
+        <p class="eyebrow">Field sales register</p>
+        <h2>Track farmer customers and product payments clearly.</h2>
+      </div>
+      <div class="hero-stats" aria-label="Entry highlights">
+        <span>Local storage</span>
+        <span>WhatsApp follow-up</span>
+        <span>Payment tracking</span>
+      </div>
+    </section>
+
+    <form class="form-panel" id="customerForm" novalidate>
+      <section class="section-block">
+        <h2><span class="section-number">1</span> Customer Details</h2>
+        <div class="form-grid">
+          <label class="left-field">
+            Customer Name
+            <input type="text" id="customerName" name="customerName" required autocomplete="name">
+          </label>
+          <label class="left-field">
+            Customer Contact Number
+            <input type="tel" id="contactNumber" name="contactNumber" required inputmode="numeric" pattern="[0-9]+">
+          </label>
+          <label class="left-field">
+            Alternative Number
+            <input type="tel" id="alternativeNumber" name="alternativeNumber" inputmode="numeric" pattern="[0-9]*">
+          </label>
+          <label class="location-field state-field">
+            Customer State
+            <select id="state" name="state" required>
+              <option value="">Select state</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label class="location-field city-field">
+            City / Village Name
+            <input type="text" id="city" name="city" required>
+          </label>
+          <label class="location-field district-field" id="districtManualLabel">
+            Customer District
+            <input type="text" id="district" name="district" required>
+          </label>
+          <label class="location-field district-field is-hidden" id="districtSelectLabel">
+            Customer District
+            <select id="districtSelect" name="districtSelect">
+              <option value="">Select district</option>
+            </select>
+          </label>
+          <label class="location-field taluk-field" id="talukManualLabel">
+            Customer Taluk
+            <input type="text" id="taluk" name="taluk" required>
+          </label>
+          <label class="location-field taluk-field is-hidden" id="talukSelectLabel">
+            Customer Taluk
+            <select id="talukSelect" name="talukSelect">
+              <option value="">Select taluk</option>
+            </select>
+          </label>
+          <label class="left-field">
+            Product Name
+            <input type="text" id="productName" name="productName" required>
+          </label>
+        </div>
+      </section>
+
+      <section class="section-block payment-block">
+        <h2><span class="section-number">2</span> Payment Details</h2>
+        <div class="payment-choice" role="radiogroup" aria-label="Payment type">
+          <label class="choice-card">
+            <input type="radio" name="paymentType" value="advance" required>
+            <span>Advance Payment</span>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="paymentType" value="full" required>
+            <span>Full Settlement</span>
+          </label>
+        </div>
+
+        <div class="conditional-fields is-hidden" id="advanceFields">
+          <div class="form-grid">
+            <label>
+              Product Total Cost
+              <input type="number" id="productTotalCost" name="productTotalCost" min="0" step="0.01">
+            </label>
+            <label>
+              Advance Amount
+              <input type="number" id="advanceAmount" name="advanceAmount" min="0" step="0.01">
+            </label>
+            <label>
+              Advance Paid Date
+              <input type="date" id="advancePaidDate" name="advancePaidDate">
+            </label>
+            <label>
+              Receiver Name
+              <input type="text" id="receiverName" name="receiverName">
+            </label>
+            <label>
+              Next Payment Date
+              <input type="date" id="nextPaymentDate" name="nextPaymentDate">
+            </label>
+            <label>
+              Remaining Amount
+              <input type="number" id="remainingAmount" name="remainingAmount" readonly>
+            </label>
+          </div>
+          <a class="whatsapp-button is-disabled" id="whatsappButton" href="#" target="_blank" rel="noopener">Send WhatsApp Message</a>
+        </div>
+
+        <div class="conditional-fields is-hidden" id="fullFields">
+          <div class="form-grid">
+            <label>
+              Product Cost
+              <input type="number" id="productCost" name="productCost" min="0" step="0.01">
+            </label>
+            <label>
+              Payment Amount
+              <input type="number" id="paymentAmount" name="paymentAmount" min="0" step="0.01">
+            </label>
+            <label>
+              Paid Date
+              <input type="date" id="paidDate" name="paidDate">
+            </label>
+            <label>
+              Receiver Number
+              <input type="tel" id="receiverNumber" name="receiverNumber" inputmode="numeric" pattern="[0-9]+">
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <p class="message" id="formMessage" aria-live="polite"></p>
+      <div class="actions">
+        <button class="primary-button" type="submit">Save Customer</button>
+        <button class="secondary-button" type="reset">Clear</button>
+      </div>
+    </form>
+  </main>
+
+  <div class="modal-backdrop is-hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="loginTitle">Admin Login</h2>
+        <button class="plain-button" id="closeLoginBtn" type="button" aria-label="Close login">x</button>
+      </div>
+      <form id="loginForm" novalidate>
+        <label>
+          Username
+          <input type="text" id="username" required autocomplete="username">
+        </label>
+        <label>
+          Password
+          <input type="password" id="password" required autocomplete="current-password">
+        </label>
+        <p class="message error-text" id="loginMessage" aria-live="polite"></p>
+        <button class="primary-button full-width" type="submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
